@@ -1,0 +1,68 @@
+name: Ashiuche Terraform cost scan
+description: Scan local Terraform for Kubernetes support and cloud cost changes.
+author: Ashiuche
+inputs:
+  path:
+    description: Terraform directory or file
+    default: '.'
+  format:
+    description: Primary report format (text, md, json, sarif)
+    default: md
+  warn-days:
+    description: Days before standard support ends to open a finding
+    default: '90'
+  fail-on:
+    description: Minimum severity that fails the step
+    default: none
+  sarif-file:
+    description: Optional SARIF destination
+    default: ''
+  markdown-file:
+    description: Optional Markdown destination
+    default: ''
+outputs:
+  findings-count:
+    description: Number of findings
+    value: ${{ steps.scan.outputs.findings-count }}
+  estimated-annual-usd:
+    description: Annualized USD across priced findings
+    value: ${{ steps.scan.outputs.estimated-annual-usd }}
+  report-path:
+    description: Absolute path to the primary report on this runner
+    value: ${{ steps.scan.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+        FORMAT: ${{ inputs.format }}
+        WARN_DAYS: ${{ inputs.warn-days }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        MD_FILE: ${{ inputs.markdown-file }}
+      run: |
+        set -euo pipefail
+        dir=$(mktemp -d "$RUNNER_TEMP/ashiuche-scan.XXXXXXXX")
+        args=(scan "$TARGET" --warn-days "$WARN_DAYS")
+        run_scan() { python3 -I -B "$GITHUB_ACTION_PATH/ashiuche-scan" "${args[@]}" "$@"; }
+        rc=0
+        run_scan --format json --output "$dir/summary.json" --fail-on "$FAIL_ON" || rc=$?
+        if (( rc > 1 )); then exit "$rc"; fi
+        case "$FORMAT" in
+          md|text|json|sarif) report="$dir/report.$FORMAT" ;;
+          *) echo 'Unknown report format' >&2; exit 2 ;;
+        esac
+        run_scan --format "$FORMAT" --output "$report"
+        if [[ -n "$SARIF_FILE" ]]; then run_scan --format sarif --output "$SARIF_FILE"; fi
+        if [[ -n "$MD_FILE" ]]; then run_scan --format md --output "$MD_FILE"; fi
+        python3 -I -B - "$dir/summary.json" <<'PY' >> "$GITHUB_OUTPUT"
+        import json, sys
+        with open(sys.argv[1], encoding="utf-8") as stream:
+            summary = json.load(stream)["summary"]
+        print("findings-count=" + str(summary["findings_count"]))
+        print("estimated-annual-usd=" + str(summary["estimated_annual_usd"]))
+        PY
+        printf 'report-path=%s\n' "$report" >> "$GITHUB_OUTPUT"
+        exit "$rc"

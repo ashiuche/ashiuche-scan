@@ -1,0 +1,27 @@
+name: Test scanner
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v
+      - run: ./ashiuche-scan examples/sample-aws-azure --as-of 2026-11-27 --format md
+      - uses: ./
+        id: sample
+        with:
+          path: examples/sample-aws-azure
+          format: json
+          sarif-file: sample.sarif
+          markdown-file: sample.md
+      - name: Check action outputs
+        env:
+          REPORT: ${{ steps.sample.outputs.report-path }}
+          FINDINGS: ${{ steps.sample.outputs.findings-count }}
+        run: |
+          test "$FINDINGS" -gt 0
+          test -s "$REPORT"
+          test -s sample.sarif
+          test -s sample.md
