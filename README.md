@@ -91,4 +91,4 @@ Non-production signals come from the scan directory name, relative file path, re
 
 Priced rows use declared resource counts when literal. Unresolved multiplicity is unpriced. Separate directories can represent alternatives, examples or environments. Choose a scan path that represents the deployment you intend to estimate. Compare the supported-version findings with the live control plane before proposing an upgrade.
 
-[Software roadmap](ROADMAP.md) · [Ashiuche](https://ashiuche.com/) · [MIT license](LICENSE)
+[Guard pilot for cloud providers](https://ashiuche.com/guard/) · [Software roadmap](ROADMAP.md) · [Ashiuche](https://ashiuche.com/) · [MIT license](LICENSE)

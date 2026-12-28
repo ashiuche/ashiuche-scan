@@ -1,19 +1,17 @@
 # Ashiuche Guard
 
-## Available today
+[Check the pilot fit](https://ashiuche.com/guard/) · [Try the workspace](https://ashiuche.com/guard/start/) · [Ask a question in writing](https://ashiuche.com/contact-us/?focus=guard)
 
-**ashiuche-scan** is a free MIT-licensed CLI and GitHub Action. It turns local Terraform into a reviewable backlog. The scanner sends no data outside your CI runner. Your workflow controls whether a report is published.
+## Free scanner
 
-Ashiuche offers a five-business-day Phase 0 operational diagnostic and prototype, followed by a scoped Phase 1 production rollout. These services can connect a backlog like this one to an existing review and delivery workflow. [Service scope and scoping calls](https://ashiuche.com/services/)
+The MIT-licensed CLI and GitHub Action read Terraform locally. They produce a backlog of potential upgrades and cost findings. Your workflow controls whether you publish the report. You can use the scanner independently.
 
-## Proposed team subscription
+## Written pilot for cloud providers
 
-**PROPOSED · $499–$1,499 per organization per month.** Ashiuche Guard is a proposed self-hosted or CI-based subscription. The build depends on validation with live adopters. Join the waitlist through a [scoping call](https://ashiuche.com/services/).
+The one-time US$1,499 fee covers 30 days and up to ten client accounts. There is no automatic renewal. The provider selects one priority upgrade, shares a redacted summary and receives a written recommendation or a specific blocker. The provider runs the checks, handles client communication and owns every approval and deployment.
 
-The proposed subscription would add three capabilities around the open-source scanner.
+Use the workspace to compare a planned upgrade with the actual rollout and record evidence from an invoice. A scan alone cannot establish savings. The local workspace is open for evaluation. Paid work begins after payment is confirmed. Do not submit credentials, raw invoices or client data.
 
-- Track findings across repositories and show which issues opened, aged or closed.
-- Prepare change PRs and require held-out regression checks from ashiuche-loop before engineer review.
-- Maintain monthly FinOps ledgers that compare estimated changes with observed billing and record assumptions.
+## What we are evaluating
 
-The free scanner continues to run independently in a local checkout or CI job.
+Future work depends on repeat use across providers. We are evaluating cross-repository tracking, tested change proposals and monthly cost reconciliation. There is no subscription included in this pilot.
